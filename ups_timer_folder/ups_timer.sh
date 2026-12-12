@@ -233,6 +233,8 @@ main_loop_func(){
 		then
 			echo "We ran out of time We are shutting down. Sorry, man"
 			cd "${kill_script_location}"
+			echo "We just shutdown From the ups power script. Check file date of creation for timestamp." > "./tmp_power_shutdown_powerscript.txt"
+			echo "The date of this shutdown: \"$(date)\"" >> "./tmp_power_shutdown_powerscript.txt"
 			$kill_script_full_file_path
 			if [ $testing_mode -eq 1 ]
 			then

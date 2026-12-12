@@ -36,7 +36,6 @@ fi
 #to the session names file
 
 
-							
 session_name_http_server_array=("http_server"
 						"0.5"
 						"0.5"
@@ -45,51 +44,61 @@ session_name_http_server_array=("http_server"
 
 #give it time to start
 session_name_mysql_array=("mysql"
-						"20.5"
+						"0.5"
 						"0.5"
 						"1"
 			"pushd /mnt/SUPER_CAVALEIRO/progsBackup/mysqlstuffpriv/amxmodxserver_mgmt/scripts ; bash start*daemon*sh")
-			
+
 session_name_lutris_array=("lutris"
-						"0.5"
+						"4.5"
 						"0.5"
 						"1"
 						"lutris -d")
-									
+
 session_name_agario_array=("agario"
 							"0.5"
 							"0.5"
 							"1"
 			"pushd /mnt/FASTstorage/Agariobackup/Gota-Private-Server-Abandoned-/src ; node ./index.js"
 			"pushd /mnt/FASTstorage/Agariobackup/Gota-Private-Server-Abandoned-/src")
-			
 session_name_trackmania_array=("trackmania"
 						"0.5"
 						"0.5"
 						"1"
 			"pushd /mnt/REBORN/TMF_SERVER_TMP/TMF/TmUnitedForeverServer ; bash Run*sh"
 			"pushd /mnt/REBORN/TMF_SERVER_TMP/TMF/xaseco ; bash ./AsecoF.sh")
-			
-			
+
 session_name_emotionstreamer_array=("emotionstreamer_stuff"
 						"0.5"
 						"0.5"
 						"1"
 			"pushd /mnt/SUPER_CAVALEIRO/progsBackup/emotionstreamer/code; ${term_exec_string} ./startup.sh"
 			"pushd /mnt/SUPER_CAVALEIRO/progsBackup/emotionstreamer/code")
-			
+
 session_name_half_life_array=("half_life"
 								"0.5"
 								"3.5"
 								"1"
-								"pushd /mnt/REBORN/half_life_stuff/Half-Life ; bash launch*game*sh"
+								"pushd /mnt/REBORN/half_life_stuff/Half-Life ; bash launch*game*experimental.sh"
 								"pushd /mnt/REBORN/half_life_stuff/Half-Life"
 								"pushd /mnt/REBORN/half_life_stuff/Half-Life"
 								"pushd /mnt/REBORN/half_life_stuff/Half-Life"
 								"pushd /mnt/REBORN/half_life_stuff/Half-Life"
-								"pushd /mnt/REBORN/half_life_stuff/Half-Life ; bash launch*disp*sh"
-								"pushd /mnt/REBORN/half_life_stuff/Half-Life ; bash launch*prox*sh")
+								"pushd /mnt/REBORN/half_life_stuff/Half-Life ; bash launch*disp*experimental.sh"
+								"pushd /mnt/REBORN/half_life_stuff/Half-Life ; bash launch*prox*experimental.sh")
 
+
+session_name_half_life_vanilla_array=("half_life_vanilla"
+								"0.5"
+								"3.5"
+								"1"
+								"pushd /mnt/REBORN/half_life_stuff/Half-Life_vanilla ; bash launch*game*vanilla.sh"
+								"pushd /mnt/REBORN/half_life_stuff/Half-Life_vanilla"
+								"pushd /mnt/REBORN/half_life_stuff/Half-Life_vanilla"
+								"pushd /mnt/REBORN/half_life_stuff/Half-Life_vanilla"
+								"pushd /mnt/REBORN/half_life_stuff/Half-Life_vanilla"
+								"pushd /mnt/REBORN/half_life_stuff/Half-Life_vanilla ; bash launch*disp*vanilla.sh"
+								"pushd /mnt/REBORN/half_life_stuff/Half-Life_vanilla ; bash launch*prox*vanilla.sh")
 
 session_name_minecraft_server=("minecraft_server"
 						"0.5"
@@ -101,7 +110,8 @@ session_name_remote_shell=("remote_shell"
 						"0.5"
 						"0.5"
 						"1"
-			"pushd /home/addysmagic/all_programming_backups/FASTERprogs/remoteshell/admin ; ./admin.exe 0.0.0.0 13000 bash 1 80 50")
+			"pushd /home/addysmagic/all_programming_backups/FASTERprogs/remoteshell/client"
+			"pushd /home/addysmagic/all_programming_backups/FASTERprogs/remoteshell/admin ; ./admin.exe 0.0.0.0 13000 bash 1 128 80")
 
 session_name_ppsspp_relay_server=("ppsspp_relay_server"
 						"0.5"
@@ -113,21 +123,43 @@ session_name_ppsspp_relay_server=("ppsspp_relay_server"
 session_name_ups_timer_daemon=("ups_timer"
 						"0.5"
 						"0.5"
-						"0"
+						"1"
 			"pushd /home/addysmagic/Desktop/workbench/ups_timer_folder"
 			"pushd /home/addysmagic/Desktop/workbench/ups_timer_folder ; bash ./ups_timer.sh")
 
+					
+session_name_half_life_testing_array=("half_life_testing"
+								"0.5"
+								"3.5"
+								"1"
+								"pushd /home/addysmagic/all_Half-Life_Backup_Locations/test_folder_half_life/Half-Life ; bash launch*game*testing.sh"
+								"pushd /home/addysmagic/all_Half-Life_Backup_Locations/test_folder_half_life/Half-Life"
+								"pushd /home/addysmagic/all_Half-Life_Backup_Locations/test_folder_half_life/Half-Life"
+								"pushd /home/addysmagic/all_Half-Life_Backup_Locations/test_folder_half_life/Half-Life"
+								"pushd /home/addysmagic/all_Half-Life_Backup_Locations/test_folder_half_life/Half-Life"
+								"pushd /home/addysmagic/all_Half-Life_Backup_Locations/test_folder_half_life/Half-Life ; bash launch*disp*testing.sh"
+								"pushd /home/addysmagic/all_Half-Life_Backup_Locations/test_folder_half_life/Half-Life ; bash launch*prox*testing.sh")
+
+
 array_of_all_tmux_sessions=(
 					session_name_ups_timer_daemon
-					session_name_http_server_array
-					session_name_remote_shell
-					session_name_emotionstreamer_array
-					session_name_mysql_array
 					session_name_lutris_array
-					session_name_agario_array
-					session_name_trackmania_array
+					session_name_mysql_array
+					session_name_http_server_array
 					session_name_half_life_array
-					session_name_ppsspp_relay_server)
+					session_name_half_life_vanilla_array
+					session_name_half_life_testing_array)
+
+#array_of_all_tmux_sessions=(
+#					session_name_ups_timer_daemon
+#					session_name_http_server_array
+#					session_name_remote_shell
+#					session_name_emotionstreamer_array
+#					session_name_mysql_array
+#					session_name_lutris_array
+#					session_name_agario_array
+#					session_name_trackmania_array
+#					session_name_ppsspp_relay_server)
 
 
 print_cmd_arr(){
