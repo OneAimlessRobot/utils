@@ -143,6 +143,7 @@ session_name_half_life_testing_array=("half_life_testing"
 
 array_of_all_tmux_sessions=(
 					session_name_ups_timer_daemon
+					session_name_emotionstreamer_array
 					session_name_lutris_array
 					session_name_mysql_array
 					session_name_http_server_array
