@@ -1,0 +1,2 @@
+We just shutdown From the ups power script. Check file date of creation for timestamp.
+The date of this shutdown: "qua 30 dez 2026 21:15:47 WET"

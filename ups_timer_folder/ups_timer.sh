@@ -15,20 +15,22 @@ window_manager_name="dwm"
 
 kill_script_file_name="kill_started_procs.sh"
 
+big_status_string=""
+
 percentage_of_time_left_for_warning_to_trigger=0.25
 
 #should we just log off or fully power off?
 #(We call the former testing mode and the latter non-testing mode)
-testing_mode=0
+testing_mode=1
 
-tick_length=1.0
+tick_length=0.25
 
 
 secs_in_one_min=60.0
 
-total_minutes_to_wait=3.0
+total_minutes_to_wait=0.5
 
-
+global_status="B"
 
 status_cmd="upsc ${ups_name}"
 
@@ -150,7 +152,8 @@ the_total_seconds_to_wait=$(minutes_to_seconds 5)
 
 get_status(){
 	
-	$status_cmd | awk -F': O' '/ups.status:/ { print $2}'
+	big_status_string=$($status_cmd > /dev/stdout 2> /dev/null)
+	global_status=$(echo "$big_status_string"  | awk -F'O' '/ups.status: / {print $2}')
 	
 }
 
@@ -170,8 +173,7 @@ we_have_close_to_no_time(){
 
 compute_curr_time(){
 
-	local the_status=$(get_status)
-	if [ "$the_status" = "B" ];
+	if [ "$global_status" = "L" ];
 	then
 		
 		dec_time
@@ -212,19 +214,16 @@ main_loop_func(){
 	
 	
 	sleep 3.0
-
-
+	
+	clear_screen 1
+	
 	while true;
 	do
-		clear_screen 1
-	
-		$status_cmd
-		echo "The current time is: $curr_time"
+		get_status
+		print_all
 		compute_curr_time
 		local are_we_joever=$(check_the_time)
 		local are_we_close=$(we_have_close_to_no_time)
-		echo "Are we over? ${are_we_joever}"
-		echo "Are we close? ${are_we_close}"
 		if [ $are_we_close -eq 1 ]
 		then
 			echo "We have less than ${percentage_of_time_left_for_warning_to_trigger_graphical_val}% of the total time left!"
@@ -238,8 +237,7 @@ main_loop_func(){
 			$kill_script_full_file_path
 			if [ $testing_mode -eq 1 ]
 			then
-				echo "JUST KIDDING, HAHAHAAH! (For now. As this is just for testing)"
-				echo "Lets just log off..."
+				printf "JUST KIDDING, HAHAHAAH! (For now. As this is just for testing)\nLets just log off..."
 				sleep 2
 				$kill_session_command
 			else
@@ -251,35 +249,35 @@ main_loop_func(){
 	done
 }
 
+print_all(){
+	
+	clear_screen 1
+	
+	printf "${big_status_string}\nThe current time is: $curr_time\nAre we over? ${are_we_joever}\nAre we close? ${are_we_close}\nThe status: $global_status\nAre we in testing mode?: $testing_mode"
+		
+}
 init_everything(){
 	
 	$ups_monitor_shutdown_cmd
 	
-	sleep 1
-	
 	$ups_driver_shutdown_cmd
-
-	sleep 1
 
 	$ups_server_shutdown_cmd
 
-	sleep 1
-
 	$ups_driver_init_cmd
 
-	sleep 1
-
 	$ups_server_init_cmd
-
-	sleep 1
 	
 	$ups_monitor_init_cmd
-	
-	sleep 1
-	
-	main_loop_func
 
+	
+
+	main_loop_func
+	
+
+	
 }
 
 init_everything
 
+#$status_cmd > /dev/stdout 2> /dev/null
