@@ -21,14 +21,14 @@ percentage_of_time_left_for_warning_to_trigger=0.25
 
 #should we just log off or fully power off?
 #(We call the former testing mode and the latter non-testing mode)
-testing_mode=1
+testing_mode=0
 
 tick_length=0.25
 
 
 secs_in_one_min=60.0
 
-total_minutes_to_wait=0.5
+total_minutes_to_wait=3.5
 
 global_status="B"
 
