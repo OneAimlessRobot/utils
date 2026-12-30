@@ -173,7 +173,7 @@ we_have_close_to_no_time(){
 
 compute_curr_time(){
 
-	if [ "$global_status" = "L" ];
+	if [ "$global_status" = "B" ];
 	then
 		
 		dec_time
